@@ -1,0 +1,1 @@
+{"taguchi": {"width": 20, "activation": "logistic", "alpha": 1.0, "scale": "standard"}, "tuned": {"width": 20, "activation": "logistic", "alpha": 1.0, "scale": "standard"}, "validation": 0.9785265562535695}

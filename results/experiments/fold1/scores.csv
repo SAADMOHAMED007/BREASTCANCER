@@ -1,0 +1,281 @@
+model,tn,fp,fn,tp,accuracy,balanced,precision,sensitivity,specificity,f1,auc,seconds,parameters,fold
+Taguchi ANN,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.9935064935064936,2.631872399993881,"Pipeline(steps=[('robustscaler', RobustScaler()),
+                ('mlpclassifier',
+                 MLPClassifier(alpha=1.0, batch_size=64,
+                               hidden_layer_sizes=(20,),
+                               learning_rate_init=0.005, max_iter=350,
+                               random_state=0, solver='lbfgs'))])",1
+ANN reference,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.9935064935064936,0.01983260000270093,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('mlpclassifier',
+                 MLPClassifier(activation='logistic', alpha=0.1, batch_size=64,
+                               hidden_layer_sizes=(15,),
+                               learning_rate_init=0.005, max_iter=350,
+                               random_state=0, solver='lbfgs'))])",1
+ANN weak L2,32,3,1,21,0.9298245614035088,0.9344155844155844,0.875,0.9545454545454546,0.9142857142857143,0.9130434782608695,0.9922077922077921,0.013736799999605864,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('mlpclassifier',
+                 MLPClassifier(activation='logistic', batch_size=64,
+                               hidden_layer_sizes=(15,),
+                               learning_rate_init=0.005, max_iter=350,
+                               random_state=0, solver='lbfgs'))])",1
+ANN tanh,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.9935064935064936,0.02472950000083074,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('mlpclassifier',
+                 MLPClassifier(activation='tanh', alpha=0.1, batch_size=64,
+                               hidden_layer_sizes=(15,),
+                               learning_rate_init=0.005, max_iter=350,
+                               random_state=0, solver='lbfgs'))])",1
+ANN two layers,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.9935064935064936,0.039370600003167056,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('mlpclassifier',
+                 MLPClassifier(activation='logistic', alpha=0.1, batch_size=64,
+                               hidden_layer_sizes=(15, 6),
+                               learning_rate_init=0.005, max_iter=350,
+                               random_state=0, solver='lbfgs'))])",1
+ANN selected,35,0,1,21,0.9824561403508771,0.9772727272727273,1.0,0.9545454545454546,1.0,0.9767441860465116,0.9987012987012986,0.039247499997145496,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('selectkbest', SelectKBest(k=15)),
+                ('mlpclassifier',
+                 MLPClassifier(activation='logistic', alpha=0.1, batch_size=64,
+                               hidden_layer_sizes=(15,),
+                               learning_rate_init=0.005, max_iter=350,
+                               random_state=0, solver='lbfgs'))])",1
+ANN range,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.990909090909091,0.04279289999976754,"Pipeline(steps=[('minmaxscaler', MinMaxScaler(feature_range=(-1, 1))),
+                ('mlpclassifier',
+                 MLPClassifier(activation='logistic', alpha=0.1, batch_size=64,
+                               hidden_layer_sizes=(15,),
+                               learning_rate_init=0.005, max_iter=350,
+                               random_state=0, solver='lbfgs'))])",1
+Tuned ANN,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.990909090909091,36.44746879999002,"Pipeline(steps=[('robustscaler', RobustScaler()),
+                ('mlpclassifier',
+                 MLPClassifier(activation='logistic', alpha=1.0, batch_size=64,
+                               hidden_layer_sizes=(20,),
+                               learning_rate_init=0.005, max_iter=350,
+                               random_state=0, solver='lbfgs'))])",1
+Fine tree,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.9629870129870131,0.04376179999962915,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('decisiontreeclassifier',
+                 DecisionTreeClassifier(max_leaf_nodes=100, random_state=0))])",1
+Medium tree,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.9629870129870131,0.04107710000243969,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('decisiontreeclassifier',
+                 DecisionTreeClassifier(max_leaf_nodes=20, random_state=0))])",1
+Coarse tree,32,3,3,19,0.8947368421052632,0.888961038961039,0.8636363636363636,0.8636363636363636,0.9142857142857143,0.8636363636363636,0.9116883116883118,0.030493300000671297,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('decisiontreeclassifier',
+                 DecisionTreeClassifier(max_leaf_nodes=4, random_state=0))])",1
+Linear SVM,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.990909090909091,0.020961099995474797,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('svc', SVC(kernel='linear'))])",1
+Quadratic SVM,35,0,1,21,0.9824561403508771,0.9772727272727273,1.0,0.9545454545454546,1.0,0.9767441860465116,0.9935064935064936,0.019122699995932635,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('svc', SVC(coef0=1, degree=2, kernel='poly'))])",1
+Cubic SVM,35,0,1,21,0.9824561403508771,0.9772727272727273,1.0,0.9545454545454546,1.0,0.9767441860465116,0.9948051948051948,0.020615699999325443,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('svc', SVC(coef0=1, kernel='poly'))])",1
+Fine Gaussian,32,3,1,21,0.9298245614035088,0.9344155844155844,0.875,0.9545454545454546,0.9142857142857143,0.9130434782608695,0.9792207792207792,0.06685230000584852,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('svc', SVC(gamma=np.float64(0.26666666666666666)))])",1
+Medium Gaussian,35,0,1,21,0.9824561403508771,0.9772727272727273,1.0,0.9545454545454546,1.0,0.9767441860465116,0.9922077922077921,0.026721499998529907,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('svc', SVC(gamma=np.float64(0.016666666666666666)))])",1
+Coarse Gaussian,35,0,2,20,0.9649122807017544,0.9545454545454546,1.0,0.9090909090909091,1.0,0.9523809523809523,0.9883116883116884,0.034672399997361936,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('svc', SVC(gamma=np.float64(0.0010416666666666667)))])",1
+Fine KNN,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.9487012987012986,0.017017500002111774,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('kneighborsclassifier', KNeighborsClassifier(n_neighbors=1))])",1
+Medium KNN,35,0,2,20,0.9649122807017544,0.9545454545454546,1.0,0.9090909090909091,1.0,0.9523809523809523,0.9889610389610389,0.017386900006385986,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('kneighborsclassifier', KNeighborsClassifier(n_neighbors=10))])",1
+Coarse KNN,35,0,2,20,0.9649122807017544,0.9545454545454546,1.0,0.9090909090909091,1.0,0.9523809523809523,0.9896103896103897,0.028207600000314415,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('kneighborsclassifier',
+                 KNeighborsClassifier(n_neighbors=100))])",1
+Cosine KNN,35,0,2,20,0.9649122807017544,0.9545454545454546,1.0,0.9090909090909091,1.0,0.9523809523809523,0.9844155844155844,0.02681500000471715,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('kneighborsclassifier',
+                 KNeighborsClassifier(algorithm='brute', metric='cosine',
+                                      n_neighbors=10))])",1
+Cubic KNN,35,0,2,20,0.9649122807017544,0.9545454545454546,1.0,0.9090909090909091,1.0,0.9523809523809523,0.9889610389610389,0.13298749999376014,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('kneighborsclassifier',
+                 KNeighborsClassifier(n_neighbors=10, p=3))])",1
+Weighted KNN,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.9896103896103896,0.02050799999415176,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('kneighborsclassifier',
+                 KNeighborsClassifier(n_neighbors=10, weights='distance'))])",1
+AdaBoost,33,2,2,20,0.9298245614035088,0.9259740259740259,0.9090909090909091,0.9090909090909091,0.9428571428571428,0.9090909090909091,0.9805194805194805,0.3932125999999698,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('adaboostclassifier',
+                 AdaBoostClassifier(estimator=DecisionTreeClassifier(max_depth=1),
+                                    learning_rate=0.1, n_estimators=30,
+                                    random_state=0))])",1
+Bagged trees,33,2,2,20,0.9298245614035088,0.9259740259740259,0.9090909090909091,0.9090909090909091,0.9428571428571428,0.9090909090909091,0.9610389610389611,0.7165173999965191,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('baggingclassifier',
+                 BaggingClassifier(estimator=DecisionTreeClassifier(),
+                                   n_estimators=30, random_state=0))])",1
+Subspace LDA,35,0,2,20,0.9649122807017544,0.9545454545454546,1.0,0.9090909090909091,1.0,0.9523809523809523,0.990909090909091,0.2125309000039124,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('baggingclassifier',
+                 BaggingClassifier(bootstrap=False,
+                                   estimator=LinearDiscriminantAnalysis(),
+                                   max_features=0.5, n_estimators=30,
+                                   random_state=0))])",1
+Subspace KNN,34,1,2,20,0.9473684210526315,0.9402597402597402,0.9523809523809523,0.9090909090909091,0.9714285714285714,0.9302325581395349,0.9870129870129871,0.37488950000260957,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('baggingclassifier',
+                 BaggingClassifier(bootstrap=False,
+                                   estimator=KNeighborsClassifier(n_neighbors=1),
+                                   max_features=0.5, n_estimators=30,
+                                   random_state=0))])",1
+Dummy,35,0,22,0,0.6140350877192983,0.5,0.0,0.0,1.0,0.0,0.5,0.006166099999973085,DummyClassifier(),1
+Logistic,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.990909090909091,0.02652749999833759,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('logisticregression', LogisticRegression(max_iter=1000))])",1
+LDA,35,0,1,21,0.9824561403508771,0.9772727272727273,1.0,0.9545454545454546,1.0,0.9767441860465116,0.996103896103896,0.018551900000602473,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('lineardiscriminantanalysis', LinearDiscriminantAnalysis())])",1
+Random forest,34,1,2,20,0.9473684210526315,0.9402597402597402,0.9523809523809523,0.9090909090909091,0.9714285714285714,0.9302325581395349,0.9850649350649351,0.6975175999978092,RandomForestClassifier(random_state=0),1
+Extra trees,34,1,2,20,0.9473684210526315,0.9402597402597402,0.9523809523809523,0.9090909090909091,0.9714285714285714,0.9302325581395349,0.9896103896103896,0.37190730000293115,"ExtraTreesClassifier(n_jobs=1, random_state=0)",1
+Gradient boosting,34,1,2,20,0.9473684210526315,0.9402597402597402,0.9523809523809523,0.9090909090909091,0.9714285714285714,0.9302325581395349,0.987012987012987,2.011876900003699,GradientBoostingClassifier(random_state=0),1
+RUSBoost,35,0,1,21,0.9824561403508771,0.9772727272727273,1.0,0.9545454545454546,1.0,0.9767441860465116,0.9896103896103896,0.49075460000312887,RUSBoostClassifier(random_state=0),1
+RBF,35,0,1,21,0.9824561403508771,0.9772727272727273,1.0,0.9545454545454546,1.0,0.9767441860465116,0.9935064935064936,0.02641530000255443,"Pipeline(steps=[('standardscaler', StandardScaler()), ('svc', SVC())])",1
+MLP,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.9935064935064936,1.5861662999959663,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('mlpclassifier', MLPClassifier(max_iter=500, random_state=0))])",1
+LightGBM,35,0,2,20,0.9649122807017544,0.9545454545454546,1.0,0.9090909090909091,1.0,0.9523809523809523,0.987012987012987,0.48307950000162236,"LGBMClassifier(n_jobs=1, random_state=0, verbosity=-1)",1
+XGBoost,35,0,1,21,0.9824561403508771,0.9772727272727273,1.0,0.9545454545454546,1.0,0.9767441860465116,0.9896103896103896,0.4952562999969814,"XGBClassifier(base_score=None, booster=None, callbacks=None,
+              colsample_bylevel=None, colsample_bynode=None,
+              colsample_bytree=None, device=None, early_stopping_rounds=None,
+              enable_categorical=True, eval_metric=None, feature_types=None,
+              feature_weights=None, gamma=None, grow_policy=None,
+              importance_type=None, interaction_constraints=None,
+              learning_rate=None, max_bin=None, max_cat_threshold=None,
+              max_cat_to_onehot=None, max_delta_step=None, max_depth=None,
+              max_leaves=None, min_child_weight=None, missing=nan,
+              monotone_constraints=None, multi_strategy=None, n_estimators=None,
+              n_jobs=1, num_parallel_tree=None, ...)",1
+CatBoost,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.9883116883116884,5.584753899995121,"CatBoostClassifier(allow_writing_files=False, iterations=100, random_seed=0, thread_count=1, verbose=False)",1
+Tuned LR,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.990909090909091,0.8228222000034293,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('logisticregression', LogisticRegression(C=1, max_iter=1000))])",1
+Tuned SVM,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.9948051948051948,1.721507100002782,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('svc', SVC(C=4, coef0=0.5, kernel='poly'))])",1
+Tuned Extra,34,1,2,20,0.9473684210526315,0.9402597402597402,0.9523809523809523,0.9090909090909091,0.9714285714285714,0.9302325581395349,0.9857142857142858,5.878282699995907,"ExtraTreesClassifier(max_depth=8, max_features=0.8, n_estimators=40, n_jobs=1,
+                     random_state=0)",1
+Tuned GB,33,2,2,20,0.9298245614035088,0.9259740259740259,0.9090909090909091,0.9090909090909091,0.9428571428571428,0.9090909090909091,0.9805194805194806,16.584441500010143,"GradientBoostingClassifier(max_depth=8, max_features='sqrt', n_estimators=40,
+                           random_state=0)",1
+FS Correlation,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.990909090909091,0.2153344999969704,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('correlation', Correlation(k=20)),
+                ('logisticregression', LogisticRegression(max_iter=1000))])",1
+FS MI,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.9896103896103896,2.863194699995802,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('selectkbest',
+                 SelectKBest(k=20,
+                             score_func=functools.partial(<function mutual_info_classif at 0x00000245825A2D40>, random_state=0))),
+                ('logisticregression', LogisticRegression(max_iter=1000))])",1
+FS ANOVA,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.990909090909091,0.2499751999930595,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('selectkbest', SelectKBest(k=20)),
+                ('logisticregression', LogisticRegression(max_iter=1000))])",1
+FS RFE,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.9896103896103896,0.9553321999992477,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('rfe',
+                 RFE(estimator=LogisticRegression(), n_features_to_select=20,
+                     step=3)),
+                ('logisticregression', LogisticRegression(max_iter=1000))])",1
+FS L1,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.990909090909091,0.3350210999997216,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('selectfrommodel',
+                 SelectFromModel(estimator=LogisticRegression(C=2, penalty='l1',
+                                                              random_state=0,
+                                                              solver='liblinear'),
+                                 max_features=20, threshold=-inf)),
+                ('logisticregression', LogisticRegression(max_iter=1000))])",1
+FS PCA,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.990909090909091,0.24636589999863645,"Pipeline(steps=[('standardscaler', StandardScaler()),
+                ('pca', PCA(n_components=10, svd_solver='full')),
+                ('logisticregression', LogisticRegression(max_iter=1000))])",1
+Stack,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.990909090909091,2.078117700002622,"StackingClassifier(cv=[(array([  0,   1,   2,   3,   4,   8,   9,  10,  11,  13,  14,  15,  16,
+        17,  18,  19,  21,  22,  25,  26,  27,  28,  29,  31,  32,  33,
+        34,  36,  37,  38,  39,  40,  41,  42,  44,  45,  46,  47,  48,
+        49,  50,  51,  52,  53,  55,  57,  58,  60,  61,  62,  64,  65,
+        66,  67,  70,  71,  73,  74,  75,  76,  77,  78,  79,  80,  81,
+        83,  87,  88,  89,  90,  91,  92,  93,  94,  95,  96,  97,  98,
+        99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 111, 112,
+       113, 114, 115, 116, 118, 119, 121, 124, 125, 127, 1...
+                                                                                      degree=2,
+                                                                                      kernel='poly'))]))),
+                               ('ann',
+                                Pipeline(steps=[('standardscaler',
+                                                 StandardScaler()),
+                                                ('mlpclassifier',
+                                                 MLPClassifier(activation='logistic',
+                                                               alpha=0.1,
+                                                               batch_size=64,
+                                                               hidden_layer_sizes=(15,),
+                                                               learning_rate_init=0.005,
+                                                               max_iter=350,
+                                                               random_state=0,
+                                                               solver='lbfgs'))])),
+                               ('trees',
+                                ExtraTreesClassifier(n_estimators=50,
+                                                     random_state=0))],
+                   stack_method='predict_proba')",1
+Soft vote,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.990909090909091,7.321340199996484,"VotingClassifier(estimators=[('lr',
+                              Pipeline(steps=[('standardscaler',
+                                               StandardScaler()),
+                                              ('logisticregression',
+                                               LogisticRegression(max_iter=1000))])),
+                             ('svm',
+                              CalibratedClassifierCV(cv=3,
+                                                     estimator=Pipeline(steps=[('standardscaler',
+                                                                                StandardScaler()),
+                                                                               ('svc',
+                                                                                SVC(coef0=1,
+                                                                                    degree=2,
+                                                                                    kernel='poly'))]))),
+                             ('ann',
+                              Pipeline(steps=[('standardscaler',
+                                               StandardScaler()),
+                                              ('mlpclassifier',
+                                               MLPClassifier(activation='logistic',
+                                                             alpha=0.1,
+                                                             batch_size=64,
+                                                             hidden_layer_sizes=(15,),
+                                                             learning_rate_init=0.005,
+                                                             max_iter=350,
+                                                             random_state=0,
+                                                             solver='lbfgs'))])),
+                             ('trees',
+                              ExtraTreesClassifier(n_estimators=50,
+                                                   random_state=0))],
+                 voting='soft', weights=(1, 1, 1, 0))",1
+Hard vote,34,1,1,21,0.9649122807017544,0.9629870129870131,0.9545454545454546,0.9545454545454546,0.9714285714285714,0.9545454545454546,0.9753246753246753,7.393421199994918,"VotingClassifier(estimators=[('lr',
+                              Pipeline(steps=[('standardscaler',
+                                               StandardScaler()),
+                                              ('logisticregression',
+                                               LogisticRegression(max_iter=1000))])),
+                             ('svm',
+                              CalibratedClassifierCV(cv=3,
+                                                     estimator=Pipeline(steps=[('standardscaler',
+                                                                                StandardScaler()),
+                                                                               ('svc',
+                                                                                SVC(coef0=1,
+                                                                                    degree=2,
+                                                                                    kernel='poly'))]))),
+                             ('ann',
+                              Pipeline(steps=[('standardscaler',
+                                               StandardScaler()),
+                                              ('mlpclassifier',
+                                               MLPClassifier(activation='logistic',
+                                                             alpha=0.1,
+                                                             batch_size=64,
+                                                             hidden_layer_sizes=(15,),
+                                                             learning_rate_init=0.005,
+                                                             max_iter=350,
+                                                             random_state=0,
+                                                             solver='lbfgs'))])),
+                             ('trees',
+                              ExtraTreesClassifier(n_estimators=50,
+                                                   random_state=0))],
+                 weights=(1, 1, 1, 0))",1
+Weighted,33,2,1,21,0.9473684210526315,0.9487012987012987,0.9130434782608695,0.9545454545454546,0.9428571428571428,0.9333333333333333,0.9896103896103896,7.2418879000033485,"VotingClassifier(estimators=[('lr',
+                              Pipeline(steps=[('standardscaler',
+                                               StandardScaler()),
+                                              ('logisticregression',
+                                               LogisticRegression(max_iter=1000))])),
+                             ('svm',
+                              CalibratedClassifierCV(cv=3,
+                                                     estimator=Pipeline(steps=[('standardscaler',
+                                                                                StandardScaler()),
+                                                                               ('svc',
+                                                                                SVC(coef0=1,
+                                                                                    degree=2,
+                                                                                    kernel='poly'))]))),
+                             ('ann',
+                              Pipeline(steps=[('standardscaler',
+                                               StandardScaler()),
+                                              ('mlpclassifier',
+                                               MLPClassifier(activation='logistic',
+                                                             alpha=0.1,
+                                                             batch_size=64,
+                                                             hidden_layer_sizes=(15,),
+                                                             learning_rate_init=0.005,
+                                                             max_iter=350,
+                                                             random_state=0,
+                                                             solver='lbfgs'))])),
+                             ('trees',
+                              ExtraTreesClassifier(n_estimators=50,
+                                                   random_state=0))],
+                 voting='soft', weights=(1, 3, 2, 1))",1

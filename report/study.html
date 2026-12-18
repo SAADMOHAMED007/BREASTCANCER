@@ -1,0 +1,169 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>WDBC | Reproduction study</title><style>
+@page{size:A4;margin:17mm 16mm}
+body{color:#1b3548;font:11pt/1.47 Georgia;margin:auto;max-width:910px;padding:2em}
+h1,h2,table,strong{font-family:Arial,sans-serif}
+h1{border-top:7px solid #168577;padding-top:22px;color:#11314b;font-size:29pt;line-height:1.08}
+h2{color:#136760;font-size:15pt;break-after:avoid;margin-top:1.15em}
+strong,a{color:#14696d}img{width:100%;max-height:73mm;object-fit:contain}
+table{width:100%;border-collapse:collapse;font-size:8.4pt;break-inside:avoid}
+td,th{padding:6px 4px;border-bottom:1px solid #a9c6ca}
+th{background:#123651;color:white}tr:nth-child(even){background:#eaf4f5}
+@media print{body{padding:0;font-size:10pt;print-color-adjust:exact}p{orphans:3;widows:3}}
+</style><body><h1>Can hidden-layer tuning reproduce 98.8% on WDBC?</h1>
+<p><strong>Reconstruction, validation and error analysis</strong><br />
+Business Analytics · Machine learning research project</p>
+<h2>1. Abstract</h2>
+<p>We reconstructed a 15-unit classifier for the Wisconsin Diagnostic Breast Cancer dataset and evaluated whether tuning its hidden layer improved generalization. Thirty random splits gave <strong>96.86%</strong> mean accuracy for a Python scaled conjugate gradient (SCG) reconstruction. The inherited Adam implementation reproduced its recorded 96.24%. On matched ten-fold evaluation the tuned neural network achieved <strong>97.72%</strong>. Its estimated gain over Adam was 0.71 percentage points, with an approximate 95% interval from −1.07 to +2.48 points. A fixed stacking procedure had the highest observed mean, <strong>98.24%</strong>, missing six of 212 malignant cases. Neither published target was reached. The data support a simpler regularized neural baseline as a practical alternative to extensive search.</p>
+<h2>2. Introduction</h2>
+<p>A diagnostic classification benchmark asks how well a rule learned on labeled examples transfers to other examples. With 569 observations, a single error changes an 86-case test result by 1.16 percentage points. A perfect split can coexist with a modest mean. We therefore report the entire distribution and count missed malignant cases.</p>
+<h2>3. Literature review</h2>
+<p>The dataset documentation links the ten nuclear descriptors to the image-analysis work of Street, Wolberg and Mangasarian [1]. Rahman et al. [2] compare neural networks with margin classifiers, trees, neighbors and earlier studies. Their Table 6 spans 92.98–98.24% before the proposed model. Using a common dataset alone does not ensure identical training information or validation. Møller’s SCG method [3] uses gradient information and adaptive curvature correction. Nadeau and Bengio [4] explain why reusing examples complicates variance estimation.</p>
+<h2>4. Problem statement</h2>
+<p>Can we recover the reported 98.8% average test accuracy and 98.7% mean ten-fold accuracy? Does inner selection improve a neural classifier relative to the inherited Adam procedure while retaining malignant recall? Our primary comparison was fixed before optimization. The highest score among all candidate families is exploratory.</p>
+<h2>5. Dataset description</h2>
+<p>The original file contains 357 benign and 212 malignant records. All 30 predictors are finite, nonnegative numeric measurements. Checks found zero missing entries, duplicate rows, duplicate feature vectors or repeated identifiers. We excluded ID and encoded M as one. Each image provides mean, standard error and worst (average of the largest three) values for radius, texture, perimeter, area, smoothness, compactness, concavity, concave points, symmetry and fractal dimension.</p>
+<p><img alt="Size and contour overlap between labels" src="../results/figures/overview.png" /></p>
+<p>Mean radius has 14 observations outside the conventional interquartile fences. We kept them. Variance inflation factors above 3,700 for mean radius and perimeter indicate severe linear redundancy. These whole-file summaries describe the benchmark and never determine fitted selectors.</p>
+<h2>6. Original article methodology</h2>
+<p>The supplemental MATLAB script [2] sets one 15-unit hidden layer, SCG, random 70/15/15 division, constant removal, range mapping and cross-entropy. The paper specifies a sigmoid hidden function and softmax outputs. Its width study covers 10–20 at 50/25/25, 60/20/20, 70/15/15 and 80/10/10. Published training and validation means are 98.5% and 98.3%. An additional 399/170 division appears in the text and confusion matrices. The supplement does not reconstruct every simulation.</p>
+<p>The proposed binary L21 cannot provide equal pair frequencies because 21 is indivisible by four. The mapping between columns and width is also unclear. We distinguish the published claims from independently testable designs in the reproduction checklist [5].</p>
+<h2>7. Reproduction methodology</h2>
+<p>We fit MinMax to [−1,1] on training rows, apply a logistic hidden layer and minimize average negative log probability of the true class. SCG uses finite differences of analytic gradients along search directions. We retain the minimum validation loss and stop after six accepted updates without improvement. A pilot showed that counting rejected optimizer proposals could halt learning before weights changed. We corrected this behavior for every seed and retained the pilot files. No pilot metric enters the final tables.</p>
+<p><img alt="Seed 100 loss, gradient and residuals" src="../results/figures/learning.png" /></p>
+<p>Thirty seeds 100–129 generate both random direct splits and a sensitivity analysis with 279 optimization, 60 validation, 60 unused internal test and 170 evaluation cases. A separate Adam replay keeps stratification and the original best-weight restoration. Ten shuffled stratified folds use seed 0. Within each development fold the reconstructed networks reserve 15% for stopping.</p>
+<h2>8. Proposed improvements</h2>
+<p>We first fixed an economical model with standardized inputs, 15 logistic units, L-BFGS and L2 coefficient 0.1. Controlled ablations separately changed the scale, penalty, nonlinearity, depth or feature count. A second strategy selected the network within training data. A strength-two L9 crossed three levels each of width, activation, penalty and scale. We averaged the larger-is-better statistic −10 log10(mean(1/a²)) across rows sharing a level, with a measured in percentage units across inner folds. The predicted settings were checked together. We also tested 12 Optuna TPE trials per outer fold.</p>
+<p><img alt="Validation signal-to-noise main effects" src="../results/figures/effects.png" /></p>
+<h2>9. Experimental design</h2>
+<p>Protocol A estimates fixed procedures and describes the 440 validation-only SCG fits. Protocol B uses identical outer folds for 53 procedures. Tunable procedures use five inner stratified folds with seed 42. Fixed baselines need no inner selection. Grid and randomized searches include logistic regularization, SVM kernels and tree parameters. Correlation filtering, mutual information, ANOVA, RFE, L1 ranking and PCA compete at 10 or 20 dimensions using a common logistic estimator. The stack trains a logistic meta-model on inner out-of-fold probabilities from logistic regression, a calibrated quadratic SVM, the fixed ANN and Extra Trees. Voting triples and probability weights are selected by inner accuracy. No test-dependent threshold was chosen.</p>
+<p>Accuracy is (TP+TN)/N. Sensitivity and specificity are TP/(TP+FN) and TN/(TN+FP). Balanced accuracy averages them. Precision is TP/(TP+FP), F1 is 2TP/(2TP+FP+FN), and ROC-AUC measures score ranking. Metrics are unweighted fold means with sample SD. Confusions are summed. Repeated test counts represent appearances.</p>
+<p>For paired differences d we report mean(d) ± t(0.975,n−1) × SD(d) × √(1/n + test/development), with ratio 1/9 for ten folds. We apply the same inflation heuristically to score intervals [4]. These are sensitivity estimates under a simplified dependence assumption. They do not guarantee nominal coverage. All model families share one cohort.</p>
+<h2>10. Results</h2>
+<table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th>Design</th>
+<th style="text-align: right;">Accuracy ± SD (%)</th>
+<th style="text-align: right;">Recall (%)</th>
+<th style="text-align: right;">Specificity (%)</th>
+<th style="text-align: right;">F1 (%)</th>
+<th style="text-align: right;">AUC</th>
+<th style="text-align: right;">FN / FP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adam</td>
+<td>30 splits</td>
+<td style="text-align: right;">96.24 ± 2.30</td>
+<td style="text-align: right;">93.75</td>
+<td style="text-align: right;">97.72</td>
+<td style="text-align: right;">94.89</td>
+<td style="text-align: right;">0.993</td>
+<td style="text-align: right;">60 / 37</td>
+</tr>
+<tr>
+<td>SCG</td>
+<td>30 splits</td>
+<td style="text-align: right;">96.86 ± 1.70</td>
+<td style="text-align: right;">94.77</td>
+<td style="text-align: right;">98.12</td>
+<td style="text-align: right;">95.76</td>
+<td style="text-align: right;">0.994</td>
+<td style="text-align: right;">51 / 30</td>
+</tr>
+<tr>
+<td>Regularized</td>
+<td>30 splits</td>
+<td style="text-align: right;">96.94 ± 1.74</td>
+<td style="text-align: right;">94.69</td>
+<td style="text-align: right;">98.27</td>
+<td style="text-align: right;">95.81</td>
+<td style="text-align: right;">0.994</td>
+<td style="text-align: right;">51 / 28</td>
+</tr>
+<tr>
+<td>SCG</td>
+<td>Fixed CV</td>
+<td style="text-align: right;">97.71 ± 1.86</td>
+<td style="text-align: right;">96.26</td>
+<td style="text-align: right;">98.60</td>
+<td style="text-align: right;">96.93</td>
+<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">8 / 5</td>
+</tr>
+<tr>
+<td>Taguchi ANN</td>
+<td>Nested</td>
+<td style="text-align: right;">97.54 ± 1.88</td>
+<td style="text-align: right;">95.32</td>
+<td style="text-align: right;">98.87</td>
+<td style="text-align: right;">96.65</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">10 / 4</td>
+</tr>
+<tr>
+<td>Tuned ANN</td>
+<td>Nested</td>
+<td style="text-align: right;">97.72 ± 1.44</td>
+<td style="text-align: right;">96.26</td>
+<td style="text-align: right;">98.60</td>
+<td style="text-align: right;">96.93</td>
+<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">8 / 5</td>
+</tr>
+<tr>
+<td>Quadratic SVM</td>
+<td>Fixed CV</td>
+<td style="text-align: right;">98.06 ± 1.30</td>
+<td style="text-align: right;">95.30</td>
+<td style="text-align: right;">99.72</td>
+<td style="text-align: right;">97.33</td>
+<td style="text-align: right;">0.997</td>
+<td style="text-align: right;">10 / 1</td>
+</tr>
+<tr>
+<td>ANOVA + LR</td>
+<td>Nested</td>
+<td style="text-align: right;">98.07 ± 1.54</td>
+<td style="text-align: right;">95.78</td>
+<td style="text-align: right;">99.44</td>
+<td style="text-align: right;">97.35</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">9 / 2</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>OOF stacking</td>
+<td style="text-align: right;">98.24 ± 0.83</td>
+<td style="text-align: right;">97.19</td>
+<td style="text-align: right;">98.88</td>
+<td style="text-align: right;">97.64</td>
+<td style="text-align: right;">0.995</td>
+<td style="text-align: right;">6 / 4</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Confusion counts and illustrative pooled ROC" src="../results/figures/outer.png" /></p>
+<p>SCG averaged 97.72% training and 97.64% validation. The 399/170 reading gave 97.20% test accuracy and the tanh variant 96.67%. The inherited Adam replay recovered 98.08% training, 97.25% validation and six target-reaching runs. Its CV mean was 97.01%. Separate default SGD and L-BFGS trials reached 69.19% and 95.81% on the repeated splits. SGD missed 795 malignant appearances. These training policies differ in more than the optimizer.</p>
+<h2>11. Comparative analysis</h2>
+<p>The factorial validation maximum of 97.79% included widths 10, 13 and 14 at 70/15/15. The L9 ranked L2 first by mean range (0.105 dB), followed by width, scale and activation. It selected alpha 1 in every fold. Width 15 was selected four times and 20 five times. This design offers little support for a unique width.</p>
+<p><img alt="Matched neural ablations" src="../results/figures/ablation.png" /></p>
+<p>The fixed reference achieved 97.71%, compared with 96.13% with weak regularization, 97.01% with tanh, 97.54% with two layers, 96.84% with 15 selected features and 97.36% with range scaling. Tuning and the reference both made 13 errors. Their tiny mean difference reflects fold sizes. The tuned network beat Adam in five folds and tied in three. Its approximate interval includes no gain. Summed fold time was about 326 seconds for tuning versus 0.60 seconds for the fixed reference on this machine, excluding interpretation.</p>
+<p>Soft and weighted voting reached 97.89%, hard voting 97.71%. Stacking reduced the number of errors by one relative to ANOVA plus logistic regression. Even its exploratory difference against Adam has an interval spanning zero (−0.71 to +3.18 points). Selecting a winner among 53 procedures adds optimism.</p>
+<h2>12. Discussion</h2>
+<p>Permuting worst texture lowered held-out stack accuracy by 2.46 points on average. Worst radius and radius standard error each contributed about 1.32 points by this measure. Worst texture also led the tuned ANN and had the largest mean positive standardized coefficient in tuned logistic regression. CatBoost mean absolute SHAP values emphasized worst concave points, concavity and perimeter. Texture describes grayscale variation and contour measures capture shape. Correlated predictors can substitute for one another, so these rankings are model-specific.</p>
+<p>Nine of ten stack errors also occurred in the tuned ANN. All six stack false negatives were shared. Stack decision scores for missed malignant cases ranged from about −4.28 to −0.59. All four false positives lay between 0.31 and 0.78. The missed cases include confident errors. The scores are logistic decision margins. No threshold was adjusted after examining them.</p>
+<h2>13. Limitations</h2>
+<p>The exact MATLAB weights, data masks, preprocessing scope, factor coding and aggregation remain unknown. A single fixed split size cannot account for every printed percentage. Some L-BFGS candidates reached their iteration cap and were retained. No external cohort was available. The team had already examined WDBC. New splits cannot undo that exposure. This study estimates benchmark performance only and has no clinical validation.</p>
+<h2>14. Conclusion</h2>
+<p>The 98.8% repeated-test and 98.7% CV targets remain unconfirmed. The strongest practical neural result was that a small regularized model matched the tuned strategy in total errors at far lower cost. Independent evaluation of a locked model on another cohort would be needed to establish transfer.</p>
+<h2>15. References</h2>
+<ol>
+<li>Street WN, Wolberg WH, Mangasarian OL. Nuclear feature extraction for breast tumor diagnosis. SPIE 1905, 1993. See <a href="../data/wdbc.names">WDBC documentation</a>.</li>
+<li>Rahman MA et al. Artificial neural network with Taguchi method for robust classification model to improve classification accuracy of breast cancer. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7924699/">PeerJ Computer Science 7:e344</a>, 2021. <a href="https://doi.org/10.7717/peerj-cs.344/supp-1">Supplement</a>.</li>
+<li>Møller MF. <a href="https://www.sciencedirect.com/science/article/pii/S0893608005800565">A scaled conjugate gradient algorithm for fast supervised learning</a>. Neural Networks 6, 525–533, 1993.</li>
+<li>Nadeau C, Bengio Y. <a href="https://jjcurtin.quarto.pub/iaml_l11/pdfs/nadeauC2003.pdf">Inference for the Generalization Error</a>. Machine Learning 52, 239–281, 2003.</li>
+<li>Project <a href="../docs/reproduction.md">reproduction checklist</a>, <a href="../docs/protocol.md">protocol</a> and <a href="../results/tables/comparison.csv">complete results</a>.</li>
+</ol></body></html>

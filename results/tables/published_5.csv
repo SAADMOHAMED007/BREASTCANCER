@@ -1,0 +1,22 @@
+index,model,accuracy
+1.1,Fine Tree,97.20%
+1.2,Medium Tree,96.90%
+1.3,Coarse Tree,97.50%
+1.4,Linear SVM,98.00%
+1.5,Quadratic SVM,97.70%
+1.6,Cubic SVM,97.00%
+1.7,Fine Gaussian SVM,80.70%
+1.8,Medium Gaussian SVM,97.90%
+1.9,Coarse Gaussian SVM,98.10%
+1.10,Fine KNN,79.80%
+1.11,Medium KNN,97.80%
+1.12,Coarse KNN,96.30%
+1.13,Cosine KNN,97.10%
+1.14,Cubic KNN,97.60%
+1.15,Weighted KNN,97.80%
+1.16,Boosted Tree,62.70%
+1.17,Bagged Tree,97.30%
+1.18,Subspace Discriminate,95.80%
+1.19,Subspace KNN,85.40%
+1.20,RUSBoosted Tree,62.70%
+1.21,Proposed IANN,98.80%

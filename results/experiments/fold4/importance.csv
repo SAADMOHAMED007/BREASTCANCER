@@ -1,0 +1,211 @@
+model,feature,drop,coefficient,shap,fold
+ANN reference,mean_radius,0.0,,,4
+ANN reference,mean_texture,0.0,,,4
+ANN reference,mean_perimeter,0.0,,,4
+ANN reference,mean_area,0.0,,,4
+ANN reference,mean_smoothness,0.0,,,4
+ANN reference,mean_compactness,0.0021929824561403577,,,4
+ANN reference,mean_concavity,0.035087719298245626,,,4
+ANN reference,mean_concave_points,0.006578947368421073,,,4
+ANN reference,mean_symmetry,0.0,,,4
+ANN reference,mean_fractal_dimension,0.0,,,4
+ANN reference,se_radius,0.030701754385964952,,,4
+ANN reference,se_texture,0.013157894736842146,,,4
+ANN reference,se_perimeter,0.0021929824561403577,,,4
+ANN reference,se_area,0.030701754385964952,,,4
+ANN reference,se_smoothness,0.0,,,4
+ANN reference,se_compactness,0.004385964912280715,,,4
+ANN reference,se_concavity,0.0021929824561403577,,,4
+ANN reference,se_concave_points,0.0021929824561403577,,,4
+ANN reference,se_symmetry,0.0,,,4
+ANN reference,se_fractal_dimension,0.03289473684210528,,,4
+ANN reference,worst_radius,0.039473684210526355,,,4
+ANN reference,worst_texture,0.04385964912280704,,,4
+ANN reference,worst_perimeter,0.028508771929824595,,,4
+ANN reference,worst_area,0.03728070175438601,,,4
+ANN reference,worst_smoothness,0.008771929824561417,,,4
+ANN reference,worst_compactness,0.0,,,4
+ANN reference,worst_concavity,0.017543859649122834,,,4
+ANN reference,worst_concave_points,0.013157894736842118,,,4
+ANN reference,worst_symmetry,0.006578947368421059,,,4
+ANN reference,worst_fractal_dimension,0.026315789473684237,,,4
+Tuned ANN,mean_radius,0.00877192982456143,,,4
+Tuned ANN,mean_texture,0.010964912280701775,,,4
+Tuned ANN,mean_perimeter,0.006578947368421073,,,4
+Tuned ANN,mean_area,0.006578947368421073,,,4
+Tuned ANN,mean_smoothness,0.0021929824561403577,,,4
+Tuned ANN,mean_compactness,0.006578947368421073,,,4
+Tuned ANN,mean_concavity,0.017543859649122848,,,4
+Tuned ANN,mean_concave_points,0.02192982456140355,,,4
+Tuned ANN,mean_symmetry,0.0,,,4
+Tuned ANN,mean_fractal_dimension,0.006578947368421059,,,4
+Tuned ANN,se_radius,0.04385964912280704,,,4
+Tuned ANN,se_texture,0.01754385964912286,,,4
+Tuned ANN,se_perimeter,0.010964912280701775,,,4
+Tuned ANN,se_area,0.035087719298245654,,,4
+Tuned ANN,se_smoothness,0.0,,,4
+Tuned ANN,se_compactness,0.017543859649122834,,,4
+Tuned ANN,se_concavity,0.0021929824561403577,,,4
+Tuned ANN,se_concave_points,0.0021929824561403577,,,4
+Tuned ANN,se_symmetry,0.0,,,4
+Tuned ANN,se_fractal_dimension,0.01973684210526319,,,4
+Tuned ANN,worst_radius,0.017543859649122848,,,4
+Tuned ANN,worst_texture,0.037280701754385984,,,4
+Tuned ANN,worst_perimeter,0.017543859649122848,,,4
+Tuned ANN,worst_area,0.017543859649122848,,,4
+Tuned ANN,worst_smoothness,0.013157894736842132,,,4
+Tuned ANN,worst_compactness,0.0,,,4
+Tuned ANN,worst_concavity,0.01535087719298249,,,4
+Tuned ANN,worst_concave_points,0.017543859649122848,,,4
+Tuned ANN,worst_symmetry,0.02192982456140355,,,4
+Tuned ANN,worst_fractal_dimension,0.010964912280701775,,,4
+Quadratic SVM,mean_radius,-0.0021929824561403716,,,4
+Quadratic SVM,mean_texture,-0.0021929824561403854,,,4
+Quadratic SVM,mean_perimeter,-0.0021929824561403716,,,4
+Quadratic SVM,mean_area,-0.0021929824561403716,,,4
+Quadratic SVM,mean_smoothness,0.0,,,4
+Quadratic SVM,mean_compactness,-0.004385964912280715,,,4
+Quadratic SVM,mean_concavity,-2.7755575615628914e-17,,,4
+Quadratic SVM,mean_concave_points,-2.7755575615628914e-17,,,4
+Quadratic SVM,mean_symmetry,0.0,,,4
+Quadratic SVM,mean_fractal_dimension,0.021929824561403466,,,4
+Quadratic SVM,se_radius,0.008771929824561375,,,4
+Quadratic SVM,se_texture,-0.004385964912280715,,,4
+Quadratic SVM,se_perimeter,0.006578947368421018,,,4
+Quadratic SVM,se_area,0.004385964912280674,,,4
+Quadratic SVM,se_smoothness,0.0,,,4
+Quadratic SVM,se_compactness,0.002192982456140344,,,4
+Quadratic SVM,se_concavity,0.0,,,4
+Quadratic SVM,se_concave_points,0.0,,,4
+Quadratic SVM,se_symmetry,0.0,,,4
+Quadratic SVM,se_fractal_dimension,0.021929824561403466,,,4
+Quadratic SVM,worst_radius,-0.0021929824561403577,,,4
+Quadratic SVM,worst_texture,0.02192982456140348,,,4
+Quadratic SVM,worst_perimeter,-0.0021929824561403577,,,4
+Quadratic SVM,worst_area,-0.0021929824561403716,,,4
+Quadratic SVM,worst_smoothness,-0.004385964912280729,,,4
+Quadratic SVM,worst_compactness,0.0,,,4
+Quadratic SVM,worst_concavity,-1.3877787807814457e-17,,,4
+Quadratic SVM,worst_concave_points,-0.004385964912280729,,,4
+Quadratic SVM,worst_symmetry,-0.010964912280701802,,,4
+Quadratic SVM,worst_fractal_dimension,-0.00877192982456143,,,4
+CatBoost,mean_radius,,,0.14987824432095767,4
+CatBoost,mean_texture,,,0.4597565430564453,4
+CatBoost,mean_perimeter,,,0.30403869482657303,4
+CatBoost,mean_area,,,0.17145007612720872,4
+CatBoost,mean_smoothness,,,0.058732413487291184,4
+CatBoost,mean_compactness,,,0.03718447569482277,4
+CatBoost,mean_concavity,,,0.24068622143872428,4
+CatBoost,mean_concave_points,,,0.46502511907690997,4
+CatBoost,mean_symmetry,,,0.06273373710926239,4
+CatBoost,mean_fractal_dimension,,,0.02898421512913878,4
+CatBoost,se_radius,,,0.1599832542418757,4
+CatBoost,se_texture,,,0.04022659784111093,4
+CatBoost,se_perimeter,,,0.14171525891456205,4
+CatBoost,se_area,,,0.41800466722875784,4
+CatBoost,se_smoothness,,,0.029885102162262506,4
+CatBoost,se_compactness,,,0.055578268403016204,4
+CatBoost,se_concavity,,,0.03373009977668861,4
+CatBoost,se_concave_points,,,0.04615728717682994,4
+CatBoost,se_symmetry,,,0.06949018282472154,4
+CatBoost,se_fractal_dimension,,,0.03362889676619714,4
+CatBoost,worst_radius,,,0.5222463219945143,4
+CatBoost,worst_texture,,,0.3888692851378817,4
+CatBoost,worst_perimeter,,,0.4204842592082282,4
+CatBoost,worst_area,,,0.5536340204319916,4
+CatBoost,worst_smoothness,,,0.23336475672445572,4
+CatBoost,worst_compactness,,,0.051864326963157625,4
+CatBoost,worst_concavity,,,0.6482593395766305,4
+CatBoost,worst_concave_points,,,0.6987720042814889,4
+CatBoost,worst_symmetry,,,0.11619442501966143,4
+CatBoost,worst_fractal_dimension,,,0.029582298480788822,4
+Tuned LR,mean_radius,0.0,0.27653582787204545,,4
+Tuned LR,mean_texture,-0.013157894736842146,0.35189955957289343,,4
+Tuned LR,mean_perimeter,0.0,0.2649257790174229,,4
+Tuned LR,mean_area,0.0,0.34697195960581145,,4
+Tuned LR,mean_smoothness,0.0,0.1772605186703667,,4
+Tuned LR,mean_compactness,0.0065789473684210314,-0.6054275896294274,,4
+Tuned LR,mean_concavity,-0.004385964912280715,0.8130218677647456,,4
+Tuned LR,mean_concave_points,0.013157894736842077,1.0155344646140863,,4
+Tuned LR,mean_symmetry,-0.004385964912280715,-0.19986484555406958,,4
+Tuned LR,mean_fractal_dimension,-0.0021929824561403577,-0.29719832910809424,,4
+Tuned LR,se_radius,0.02631578947368418,1.3333999084070043,,4
+Tuned LR,se_texture,0.0,-0.28271949903318433,,4
+Tuned LR,se_perimeter,0.004385964912280688,0.5683150724880234,,4
+Tuned LR,se_area,0.01754385964912278,1.0016666546917792,,4
+Tuned LR,se_smoothness,0.0,0.18923411533290285,,4
+Tuned LR,se_compactness,0.026315789473684195,-0.6667187623283848,,4
+Tuned LR,se_concavity,0.002192982456140344,-0.17311022977728538,,4
+Tuned LR,se_concave_points,-1.3877787807814457e-17,0.41091113080193253,,4
+Tuned LR,se_symmetry,0.0,-0.2406035768783883,,4
+Tuned LR,se_fractal_dimension,0.02631578947368418,-0.575913568596807,,4
+Tuned LR,worst_radius,0.00438596491228066,1.0050066301565492,,4
+Tuned LR,worst_texture,0.019736842105263136,1.3199915229531711,,4
+Tuned LR,worst_perimeter,-0.0021929824561403577,0.7792398021691634,,4
+Tuned LR,worst_area,-1.3877787807814457e-17,0.9489921645216179,,4
+Tuned LR,worst_smoothness,0.008771929824561375,0.5071262176817196,,4
+Tuned LR,worst_compactness,0.0,-0.0631751500909569,,4
+Tuned LR,worst_concavity,0.00219298245614033,0.7795125275950077,,4
+Tuned LR,worst_concave_points,0.008771929824561403,0.8912876953747069,,4
+Tuned LR,worst_symmetry,0.021929824561403494,0.807175859889312,,4
+Tuned LR,worst_fractal_dimension,0.004385964912280674,0.6571398021265975,,4
+Tuned SVM,mean_radius,-0.0021929824561403716,,,4
+Tuned SVM,mean_texture,-0.0021929824561403854,,,4
+Tuned SVM,mean_perimeter,-0.0021929824561403716,,,4
+Tuned SVM,mean_area,-0.0021929824561403716,,,4
+Tuned SVM,mean_smoothness,0.0,,,4
+Tuned SVM,mean_compactness,-0.004385964912280715,,,4
+Tuned SVM,mean_concavity,-2.7755575615628914e-17,,,4
+Tuned SVM,mean_concave_points,-2.7755575615628914e-17,,,4
+Tuned SVM,mean_symmetry,0.0,,,4
+Tuned SVM,mean_fractal_dimension,0.021929824561403466,,,4
+Tuned SVM,se_radius,0.008771929824561375,,,4
+Tuned SVM,se_texture,-0.004385964912280715,,,4
+Tuned SVM,se_perimeter,0.006578947368421018,,,4
+Tuned SVM,se_area,0.004385964912280674,,,4
+Tuned SVM,se_smoothness,0.0,,,4
+Tuned SVM,se_compactness,0.002192982456140344,,,4
+Tuned SVM,se_concavity,0.0,,,4
+Tuned SVM,se_concave_points,0.0,,,4
+Tuned SVM,se_symmetry,0.0,,,4
+Tuned SVM,se_fractal_dimension,0.021929824561403466,,,4
+Tuned SVM,worst_radius,-0.0021929824561403577,,,4
+Tuned SVM,worst_texture,0.02192982456140348,,,4
+Tuned SVM,worst_perimeter,-0.0021929824561403577,,,4
+Tuned SVM,worst_area,-0.0021929824561403716,,,4
+Tuned SVM,worst_smoothness,-0.004385964912280729,,,4
+Tuned SVM,worst_compactness,0.0,,,4
+Tuned SVM,worst_concavity,-1.3877787807814457e-17,,,4
+Tuned SVM,worst_concave_points,-0.004385964912280729,,,4
+Tuned SVM,worst_symmetry,-0.010964912280701802,,,4
+Tuned SVM,worst_fractal_dimension,-0.00877192982456143,,,4
+Tuned Extra,mean_radius,0.0,,,4
+Tuned Extra,mean_texture,0.017543859649122834,,,4
+Tuned Extra,mean_perimeter,0.0,,,4
+Tuned Extra,mean_area,0.004385964912280715,,,4
+Tuned Extra,mean_smoothness,0.010964912280701788,,,4
+Tuned Extra,mean_compactness,0.0,,,4
+Tuned Extra,mean_concavity,0.0021929824561403577,,,4
+Tuned Extra,mean_concave_points,0.0021929824561403577,,,4
+Tuned Extra,mean_symmetry,0.0,,,4
+Tuned Extra,mean_fractal_dimension,0.0021929824561403577,,,4
+Tuned Extra,se_radius,0.0,,,4
+Tuned Extra,se_texture,0.0,,,4
+Tuned Extra,se_perimeter,0.0021929824561403577,,,4
+Tuned Extra,se_area,0.0,,,4
+Tuned Extra,se_smoothness,0.0,,,4
+Tuned Extra,se_compactness,0.0,,,4
+Tuned Extra,se_concavity,0.0021929824561403577,,,4
+Tuned Extra,se_concave_points,0.0,,,4
+Tuned Extra,se_symmetry,0.0,,,4
+Tuned Extra,se_fractal_dimension,0.015350877192982504,,,4
+Tuned Extra,worst_radius,0.01973684210526319,,,4
+Tuned Extra,worst_texture,0.024122807017543865,,,4
+Tuned Extra,worst_perimeter,0.017543859649122848,,,4
+Tuned Extra,worst_area,0.01973684210526319,,,4
+Tuned Extra,worst_smoothness,0.006578947368421073,,,4
+Tuned Extra,worst_compactness,0.0,,,4
+Tuned Extra,worst_concavity,0.013157894736842132,,,4
+Tuned Extra,worst_concave_points,0.026315789473684223,,,4
+Tuned Extra,worst_symmetry,0.0,,,4
+Tuned Extra,worst_fractal_dimension,0.0,,,4

@@ -1,0 +1,1 @@
+{"taguchi": {"width": 15, "activation": "logistic", "alpha": 1.0, "scale": "robust"}, "tuned": {"width": 32, "activation": "logistic", "alpha": 0.050450661305181624, "depth": 1, "solver": "lbfgs"}, "validation": 0.9823910146582906}

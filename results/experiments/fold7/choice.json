@@ -1,0 +1,1 @@
+{"taguchi": {"width": 20, "activation": "logistic", "alpha": 1.0, "scale": "robust"}, "tuned": {"width": 16, "activation": "relu", "alpha": 0.5450594455701032, "depth": 2, "solver": "adam", "rate": 0.0011241442041237742, "batch": 128, "patience": 5}, "validation": 0.9785075195126595}

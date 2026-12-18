@@ -1,0 +1,220 @@
+{
+  "features": [
+    "mean_radius",
+    "mean_texture",
+    "mean_perimeter",
+    "mean_area",
+    "mean_smoothness",
+    "mean_compactness",
+    "mean_concavity",
+    "mean_concave_points",
+    "mean_symmetry",
+    "mean_fractal_dimension",
+    "se_radius",
+    "se_texture",
+    "se_perimeter",
+    "se_area",
+    "se_smoothness",
+    "se_compactness",
+    "se_concavity",
+    "se_concave_points",
+    "se_symmetry",
+    "se_fractal_dimension",
+    "worst_radius",
+    "worst_texture",
+    "worst_perimeter",
+    "worst_area",
+    "worst_smoothness",
+    "worst_compactness",
+    "worst_concavity",
+    "worst_concave_points",
+    "worst_symmetry",
+    "worst_fractal_dimension"
+  ],
+  "classes": [
+    "Benign",
+    "Malignant"
+  ],
+  "split_seed": 42,
+  "network_seed": 0,
+  "training_rows": 569,
+  "trials": [
+    {
+      "params": {
+        "width": 10,
+        "activation": "logistic",
+        "alpha": 0.001,
+        "scale": "standard"
+      },
+      "scores": [
+        0.9473684210526315,
+        0.9473684210526315,
+        0.9298245614035088,
+        0.9824561403508771,
+        0.9911504424778761
+      ],
+      "mean": 0.959633597267505
+    },
+    {
+      "params": {
+        "width": 10,
+        "activation": "tanh",
+        "alpha": 0.1,
+        "scale": "robust"
+      },
+      "scores": [
+        0.956140350877193,
+        0.9385964912280702,
+        0.956140350877193,
+        0.9736842105263158,
+        0.9823008849557522
+      ],
+      "mean": 0.9613724576929048
+    },
+    {
+      "params": {
+        "width": 10,
+        "activation": "relu",
+        "alpha": 1.0,
+        "scale": "range"
+      },
+      "scores": [
+        0.9736842105263158,
+        0.9473684210526315,
+        0.956140350877193,
+        0.9912280701754386,
+        0.9911504424778761
+      ],
+      "mean": 0.971914299021891
+    },
+    {
+      "params": {
+        "width": 15,
+        "activation": "logistic",
+        "alpha": 0.1,
+        "scale": "range"
+      },
+      "scores": [
+        0.9649122807017544,
+        0.956140350877193,
+        0.9473684210526315,
+        0.9824561403508771,
+        0.9911504424778761
+      ],
+      "mean": 0.9684055270920664
+    },
+    {
+      "params": {
+        "width": 15,
+        "activation": "tanh",
+        "alpha": 1.0,
+        "scale": "standard"
+      },
+      "scores": [
+        0.9736842105263158,
+        0.956140350877193,
+        0.956140350877193,
+        0.9912280701754386,
+        0.9911504424778761
+      ],
+      "mean": 0.9736686849868033
+    },
+    {
+      "params": {
+        "width": 15,
+        "activation": "relu",
+        "alpha": 0.001,
+        "scale": "robust"
+      },
+      "scores": [
+        0.956140350877193,
+        0.956140350877193,
+        0.9210526315789473,
+        0.9824561403508771,
+        0.9911504424778761
+      ],
+      "mean": 0.9613879832324173
+    },
+    {
+      "params": {
+        "width": 20,
+        "activation": "logistic",
+        "alpha": 1.0,
+        "scale": "robust"
+      },
+      "scores": [
+        0.9824561403508771,
+        0.9473684210526315,
+        0.9736842105263158,
+        0.9912280701754386,
+        0.9911504424778761
+      ],
+      "mean": 0.9771774569166277
+    },
+    {
+      "params": {
+        "width": 20,
+        "activation": "tanh",
+        "alpha": 0.001,
+        "scale": "range"
+      },
+      "scores": [
+        0.9473684210526315,
+        0.9210526315789473,
+        0.956140350877193,
+        0.9824561403508771,
+        0.9823008849557522
+      ],
+      "mean": 0.9578636857630801
+    },
+    {
+      "params": {
+        "width": 20,
+        "activation": "relu",
+        "alpha": 0.1,
+        "scale": "standard"
+      },
+      "scores": [
+        0.9824561403508771,
+        0.9385964912280702,
+        0.9298245614035088,
+        0.9912280701754386,
+        0.9823008849557522
+      ],
+      "mean": 0.9648812296227295
+    },
+    {
+      "params": {
+        "width": 15,
+        "activation": "logistic",
+        "alpha": 1.0,
+        "scale": "robust"
+      },
+      "scores": [
+        0.9824561403508771,
+        0.9473684210526315,
+        0.9649122807017544,
+        0.9912280701754386,
+        0.9911504424778761
+      ],
+      "mean": 0.9754230709517154
+    },
+    {
+      "params": {},
+      "scores": [
+        0.9736842105263158,
+        0.956140350877193,
+        0.9649122807017544,
+        0.9912280701754386,
+        0.9823008849557522
+      ],
+      "mean": 0.9736531594472908
+    }
+  ],
+  "selected": {
+    "width": 20,
+    "activation": "logistic",
+    "alpha": 1.0,
+    "scale": "robust"
+  }
+}
