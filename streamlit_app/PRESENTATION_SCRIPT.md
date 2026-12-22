@@ -6,7 +6,7 @@ Before class, fill team.json, open the application, and keep report/study.pdf an
 
 **0:00–0:25 · Home. Point at the two accuracies.**
 
-“Could we reproduce published results for breast cancer classification by tuning an artificial neural network? We used 569 Wisconsin records. Each mark represents one held-out decision. Our optimized neural procedure averaged 97.72 percent across ten folds. The higher number, 98.24 percent, belongs to a stacking ensemble.”
+“Could we reproduce published results for breast cancer classification by tuning an artificial neural network? We used 569 Wisconsin records. Each mark represents one held-out decision. Our optimized neural procedure averaged 97.72 percent across ten folds. Our final smoothed stack reached 98.77 percent, compared with 98.24 percent for the original stack.”
 
 **0:25–0:50 · ANN Architecture. Switch Adam to SCG.**
 
@@ -22,13 +22,13 @@ Before class, fill team.json, open the application, and keep report/study.pdf an
 
 **1:40–2:00 · Research Comparison. Show the cost paragraph.**
 
-“The fixed regularized network made the same thirteen errors in total as the tuned procedure at much lower cost. Neither published target was reached. Our strongest takeaway is the importance of checking errors, uncertainty and cost together.”
+“The fixed regularized network made the same thirteen errors in total as the tuned procedure at much lower cost. Our exploratory smoothed stack then reached 98.77 percent, numerically above the article's 98.70 percent cross-validation benchmark, with seven rather than ten errors. The separate 98.80 percent repeated-test target remains unreproduced.”
 
 ## Five minutes
 
 **0:00–0:35 · Home. Trace the ten rows.**
 
-“Our research asks whether tuning hidden width can recover the accuracies reported by Rahman and colleagues. The article reports two different experiments. One averages thirty simulations. The other averages ten cross-validation folds. We kept those comparisons separate. On this screen, each mark represents one held-out observation for the optimized neural procedure. The red marks are missed malignant examples and the amber marks are false alarms.”
+“Our research asks whether tuning hidden width can recover the accuracies reported by Rahman and colleagues. The article reports two different experiments. One averages thirty simulations. The other averages ten cross-validation folds. We kept those comparisons separate. On this screen, each mark represents one held-out observation for the smoothed stack. The red marks are missed malignant examples and the amber marks are false alarms.”
 
 **0:35–1:05 · Dataset Exploration. Choose a feature and open Scatterplot.**
 
@@ -84,3 +84,7 @@ If a page stalls, open the PDF and use figures architecture.png, effects.png and
 18. **Why use a separate deployment fit?** Each saved model omits an outer fold. The new pipeline uses all development rows after internal selection.
 19. **Why use feature replacement?** It is fast, reproducible and tied to the fitted model. Correlations limit interpretation.
 20. **Could this be used clinically?** No clinical validation was performed. External evaluation, calibration and clinical review would be required.
+
+## Final improvement (30-second explanation)
+
+“We retained the top three settings per model family from the inner validation folds, instead of selecting one. We normalized and averaged their decision margins, then trained a logistic regression meta-model on the resulting family scores. We kept the ten outer folds unchanged. Accuracy rose from 98.24 to 98.77 percent, with seven instead of ten errors. This exceeds the article's 98.70 percent numerically, but remains exploratory because the article's folds are unknown.”

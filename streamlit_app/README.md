@@ -42,3 +42,7 @@ python -B streamlit_app/tests/browser.py
 ~~~
 
 This application is developed for academic research and educational purposes only. It is not a clinically validated diagnostic system.
+
+## Updated research results
+
+Home, Model Performance, and Research Comparison show the 98.77% exploratory smoothed stack, based on results/tables/followup_highlights.csv and results/stability/predictions.csv. The Prediction Center and Explainable AI retain the separate ANN demonstration. The scientific PDF now starts with an updated results page; the six historical pages remain unchanged.

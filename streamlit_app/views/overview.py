@@ -10,7 +10,8 @@ def home():
     scores = table("scores")
     folds = scores.fold.nunique()
     acc = scores.groupby("model").accuracy.mean()
-    p = examples()
+    final = table("followup_highlights").set_index("stage").loc["Smoothed stack"]
+    p = pd.read_csv(ROOT / "results/stability/predictions.csv").query("model == 'Smoothed stack (unweighted)'").set_index("row").sort_index()
     st.title("NeuroBreast AI")
     st.subheader(TITLE)
     st.caption(
@@ -20,10 +21,10 @@ def home():
         Observations=len(X),
         Predictive_features=len(features),
         Optimized_ANN=f"{acc['Tuned ANN']:.2%}",
-        **{f"Best overall · {acc.idxmax()}": f"{acc.max():.2%}"},
+        **{"Best CV · Smoothed Stacking": f"{final.accuracy:.2%}"},
     )
     st.caption(
-        f"Mean test accuracy across {folds} outer folds   ·   {len(acc)} procedures   ·   {len(table('search'))} candidates   ·   {table('runs').seed.nunique()} repeated simulations per method"
+        f"Mean test accuracy across {folds} matched outer folds · {len(acc)} original procedures · {len(table('followup_comparison'))} exploratory follow-up procedures"
     )
     a, b = st.columns([1.8, 1], gap="medium")
     with a:
@@ -39,15 +40,15 @@ def home():
                 marks += f'<i class="{state}" title="Row {row} · {state}"></i>'
             content += f'<div class="fold">Fold {k}<div>{marks}</div><b>{(g.prediction==g.target).sum()} / {len(g)}</b></div>'
         st.html(
-            f'<div class="sheet"><h3>Optimized ANN · held-out predictions</h3>{content}</div>'
+            f'<div class="sheet"><h3>Smoothed Stacking · held-out predictions</h3>{content}</div>'
         )
         st.caption(
             f"One mark per observation in row order within each fold. Teal shows {(p.target==p.prediction).sum()} correct decisions, red shows {(p.target>p.prediction).sum()} missed malignant cases and amber shows {(p.target<p.prediction).sum()} false alarms"
         )
     with b:
-        st.subheader("Can tuning improve the ANN?")
+        st.subheader("How did the ensemble improve?")
         st.write(
-            "We used measurements of cell nuclei to classify breast masses as benign or malignant. We tested whether choosing the network inside each training fold improved accuracy over the original Adam model."
+            "The original stacking ensemble reached 98.24%. By averaging the three best inner-validation configurations per model family, the new smoothed ensemble reached 98.77% on the same folds: 562 correct decisions and 7 errors. The result is exploratory."
         )
         link("Make a Prediction", "Prediction Center", True)
         link("View Research Results", "Research Comparison")
@@ -58,8 +59,8 @@ def home():
             [
                 "Dataset",
                 "Preprocessing",
-                "ANN training",
-                "Taguchi optimization",
+                "ANN and ML training",
+                "Inner tuning and smoothing",
                 "Validation",
                 "Prediction",
             ]
@@ -67,7 +68,7 @@ def home():
         + "</div>"
     )
     st.write(
-        f"Rahman et al. proposed using Taguchi design to select the hidden width. We replayed Adam, reconstructed scaled conjugate gradient training and tested a balanced L9 design alongside additional tuning. Stacking led the comparison at {acc.max():.2%}. Both published targets remained out of reach."
+        f"Rahman et al. proposed using Taguchi design to select the hidden width. We replayed Adam, reconstructed scaled conjugate gradient training and tested a balanced L9 design alongside additional tuning. The original stack reached {acc.max():.2%}. The follow-up smoothed stack achieved {final.accuracy:.2%} on the same ten folds, which numerically exceeds the paper's 98.70% ten-fold benchmark. The follow-up is exploratory; the separate 98.80% repeated-test benchmark was not exceeded."
     )
     a, b = st.columns(2)
     with a:
@@ -185,6 +186,7 @@ def about():
         st.download_button(
             "Download scientific report", pdf.read_bytes(), pdf.name, "application/pdf"
         )
+    st.info("The 98.77% smoothed ensemble is evaluated on held-out folds; the Prediction Center remains a separate educational ANN demonstration, not that ensemble.")
     st.subheader("Limitations and next steps")
     st.write(
         "One small, previously explored dataset limits generalization. Fold estimates share training rows. Future work should pre-register the comparison, evaluate calibration and validate on an independent cohort."

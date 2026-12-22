@@ -13,7 +13,7 @@ th{background:#123651;color:white}tr:nth-child(even){background:#eaf4f5}
 <p><strong>Reconstruction, validation and error analysis</strong><br />
 Business Analytics · Machine learning research project</p>
 <h2>1. Abstract</h2>
-<p>We reconstructed a 15-unit classifier for the Wisconsin Diagnostic Breast Cancer dataset and evaluated whether tuning its hidden layer improved generalization. Thirty random splits gave <strong>96.86%</strong> mean accuracy for a Python scaled conjugate gradient (SCG) reconstruction. The inherited Adam implementation reproduced its recorded 96.24%. On matched ten-fold evaluation the tuned neural network achieved <strong>97.72%</strong>. Its estimated gain over Adam was 0.71 percentage points, with an approximate 95% interval from −1.07 to +2.48 points. A fixed stacking procedure had the highest observed mean, <strong>98.24%</strong>, missing six of 212 malignant cases. Neither published target was reached. The data support a simpler regularized neural baseline as a practical alternative to extensive search.</p>
+<p>We reconstructed a 15-unit classifier for the Wisconsin Diagnostic Breast Cancer dataset and evaluated whether tuning its hidden layer improved generalization. Thirty random splits gave <strong>96.86%</strong> mean accuracy for a Python scaled conjugate gradient (SCG) reconstruction. The inherited Adam implementation reproduced its recorded 96.24%. On matched ten-fold evaluation the tuned neural network achieved <strong>97.72%</strong>. Its estimated gain over Adam was 0.71 percentage points, with an approximate 95% interval from −1.07 to +2.48 points. The original fixed stack achieved <strong>98.24%</strong>. An exploratory follow-up using smoothed stacking achieved <strong>98.77%</strong> (562/569 correct), a gain of 0.5263 percentage points on the same outer folds. This numerically exceeds the article's 98.70% ten-fold mean, but the protocols are not identical and statistical superiority has not been established. The separate 98.80% repeated-test result has not been reproduced.</p>
 <h2>2. Introduction</h2>
 <p>A diagnostic classification benchmark asks how well a rule learned on labeled examples transfers to other examples. With 569 observations, a single error changes an 86-case test result by 1.16 percentage points. A perfect split can coexist with a modest mean. We therefore report the entire distribution and count missed malignant cases.</p>
 <h2>3. Literature review</h2>
@@ -155,10 +155,55 @@ Business Analytics · Machine learning research project</p>
 <h2>12. Discussion</h2>
 <p>Permuting worst texture lowered held-out stack accuracy by 2.46 points on average. Worst radius and radius standard error each contributed about 1.32 points by this measure. Worst texture also led the tuned ANN and had the largest mean positive standardized coefficient in tuned logistic regression. CatBoost mean absolute SHAP values emphasized worst concave points, concavity and perimeter. Texture describes grayscale variation and contour measures capture shape. Correlated predictors can substitute for one another, so these rankings are model-specific.</p>
 <p>Nine of ten stack errors also occurred in the tuned ANN. All six stack false negatives were shared. Stack decision scores for missed malignant cases ranged from about −4.28 to −0.59. All four false positives lay between 0.31 and 0.78. The missed cases include confident errors. The scores are logistic decision margins. No threshold was adjusted after examining them.</p>
+<h2>12.1. Exploratory follow-up: smoothed stacking</h2>
+<p>The original results above are retained as historical reference. The follow-up evaluates seven feature representations and 29 preprocessing/model families. Within each outer training partition, five-fold inner validation selects the three best hyperparameter settings in each family. Their decision margins are normalized using inner out-of-fold scores and averaged. A logistic regression meta-model (C=1) combines the 29 family scores. Selected base models are refitted on outer training data; the outer held-out cases are used only for evaluation. All 569 records and the original ten outer folds are preserved.</p>
+<table>
+<thead>
+<tr>
+<th>Procedure</th>
+<th style="text-align: right;">Mean CV accuracy</th>
+<th style="text-align: right;">Correct</th>
+<th style="text-align: right;">FP</th>
+<th style="text-align: right;">FN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original stack</td>
+<td style="text-align: right;">98.24%</td>
+<td style="text-align: right;">559/569</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Expanded stack</td>
+<td style="text-align: right;">98.59%</td>
+<td style="text-align: right;">561/569</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Smoothed vote</td>
+<td style="text-align: right;">98.77%</td>
+<td style="text-align: right;">562/569</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>Smoothed stack (unweighted)</td>
+<td style="text-align: right;"><strong>98.77%</strong></td>
+<td style="text-align: right;"><strong>562/569</strong></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+</tr>
+</tbody>
+</table>
+<p>The paired out-of-fold decisions show three corrected cases and no regressions relative to the original stack (559 both correct, seven both incorrect). An exact two-sided McNemar diagnostic gives p=0.250; the approximate corrected paired t-test gives p=0.209 and a 95% interval of -0.355 to +1.407 percentage points. The descriptive paired bootstrap interval is 0.000 to +1.230 points (100,000 resamples). Compared with the single stack using the same families, smoothing improves accuracy by 0.175 points (McNemar p=1.000; corrected t p=0.509). These diagnostics do not establish statistical superiority. Out-of-fold predictions have overlapping training sets and the winner was selected after exploring 114 additional procedures on WDBC.</p>
+<p>The observed 0.069-point advantage over Table 7 (98.70%) is numerical only; the article's fold assignments and paired predictions are unavailable. Table 3 reports a different repeated-test protocol (98.80%). A locked model and previously untouched external cohort, with prespecified metrics and paired comparison, are needed for confirmatory assessment. See <a href="../docs/stability.md">follow-up methodology</a>, <a href="../tests/statistical_comparison.py">statistical script</a>, <a href="../results/tables/followup_statistics.csv">paired diagnostics</a>, and <a href="../notebooks/09_smoothed_stacking.ipynb">notebook 09</a>.</p>
 <h2>13. Limitations</h2>
 <p>The exact MATLAB weights, data masks, preprocessing scope, factor coding and aggregation remain unknown. A single fixed split size cannot account for every printed percentage. Some L-BFGS candidates reached their iteration cap and were retained. No external cohort was available. The team had already examined WDBC. New splits cannot undo that exposure. This study estimates benchmark performance only and has no clinical validation.</p>
 <h2>14. Conclusion</h2>
-<p>The 98.8% repeated-test and 98.7% CV targets remain unconfirmed. The strongest practical neural result was that a small regularized model matched the tuned strategy in total errors at far lower cost. Independent evaluation of a locked model on another cohort would be needed to establish transfer.</p>
+<p>The 98.80% repeated-test target remains unreproduced. The exploratory 98.77% cross-validation mean is numerically above the article's 98.70% mean, without proof of statistical superiority or clinical generalization. A small regularized neural model matched the tuned neural strategy in total errors at far lower cost. Independent evaluation of locked procedures on another cohort is required to confirm transfer and comparative performance.</p>
 <h2>15. References</h2>
 <ol>
 <li>Street WN, Wolberg WH, Mangasarian OL. Nuclear feature extraction for breast tumor diagnosis. SPIE 1905, 1993. See <a href="../data/wdbc.names">WDBC documentation</a>.</li>

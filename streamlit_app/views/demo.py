@@ -148,6 +148,7 @@ def manual():
 
 
 def prediction():
+    st.info("This interactive demonstration uses the optimized ANN, not the 98.77% Smoothed Stacking research ensemble.")
     mode = st.radio(
         "Input",
         ["Demo sample", "Manual input", "CSV upload"],

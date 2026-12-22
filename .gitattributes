@@ -1,0 +1,2 @@
+# PDF reports and figures must never be treated as text.
+*.pdf binary

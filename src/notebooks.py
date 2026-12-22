@@ -189,7 +189,20 @@ figure('importance')""",
         ),
     ],
 )
+# Separate post-study follow-up. Do not overwrite the frozen protocol results.
+from followup_notebooks import SUMMARY_NOTE, SUMMARY_CODE, RUN_NOTE, RUN_CODE
+followup_section = (SUMMARY_NOTE, SUMMARY_CODE)
+intro[2].append(followup_section)
+parts[-1][2].append(followup_section)
+parts.append(("08_followup_accuracy", "Exploratory follow-up: accuracy improvement", [
+    followup_section,
+    (RUN_NOTE, RUN_CODE),
+]))
+# Optional names allow updating specific notebooks without regenerating the others.
+selected=set(sys.argv[1:])
 for name, title, sections in [intro] + parts:
+    if selected and name not in selected:
+        continue
     path = (root if name == "main" else root / "notebooks") / (name + ".ipynb")
     doc = nb.v4.new_notebook(
         metadata={

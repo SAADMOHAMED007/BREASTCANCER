@@ -28,8 +28,14 @@ if list(pd.read_csv(TABLES / "description.csv").iloc[:, 0]) != features:
 
 
 @st.cache_data(show_spinner=False)
-def table(name):
+def _read_table(name, modified_ns, size):
     return pd.read_csv(TABLES / (name + ".csv"))
+
+
+def table(name):
+    # Invalidate the cached CSV after a results refresh, even in a live session.
+    stat = (TABLES / (name + ".csv")).stat()
+    return _read_table(name, stat.st_mtime_ns, stat.st_size)
 
 
 def choices(k):

@@ -47,3 +47,7 @@ Design workflow credit to [unslop by Damir Sokolovsky](https://heydamir.design/u
 - team.json, requirements.txt and run_app.bat support local use.
 - tests/test_app.py and tests/browser.py cover data and browser regressions.
 - README.md, GUIDE_FR.md, PRESENTATION_SCRIPT.md and VERIFICATION.md document operation and findings.
+
+## Follow-up update · 22 December 2026
+
+The post-study extension reached 98.77% on the same ten outer folds (562/569 correct). The original 53 model evaluations and 920 search entries were independently rechecked; all follow-up predictions were rechecked. Streamlit unit tests passed, and Streamlit AppTest exercised Home, Model Performance, Research Comparison and About with no exceptions. The new result was present in the first three views. The ANN demo remains unchanged. Full live browser rendering of the updated views was not retested. The integrated Markdown and HTML report were regenerated. Because native PDF printing was unavailable, the PDF contains a new selectable-text summary page followed by six unchanged historical pages, verified by text extraction.

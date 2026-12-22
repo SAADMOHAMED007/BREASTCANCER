@@ -1,4 +1,4 @@
-﻿# Guide de travail pour cinq étudiants
+# Guide de travail pour cinq étudiants
 
 Proposition de répartition à valider en équipe. Cette liste ne certifie aucune contribution passée. Chaque personne doit refaire un contrôle, expliquer une figure, rédiger sa partie et relire celle d’un autre membre. Consigner le travail réellement effectué avec date et fichier.
 
@@ -42,3 +42,7 @@ Carnet 07, main.ipynb, outputs.py, explain.py et tests/check.py. Recalculer les 
 ## Répétition commune
 
 Chaque membre doit expliquer les deux protocoles, justifier le choix de M, localiser une source de fuite, lire la matrice du stack et discuter l’intervalle de l’ANN. Faire ensuite tourner les rôles. Préparer ensemble le résumé, l’introduction, la revue des travaux et la bibliographie. Conserver un journal des vérifications, des problèmes rencontrés et des décisions.
+
+## Extension finale (carnets 08 et 09)
+
+Responsables 4 et 5 : expliquer les 29 familles et le top-trois, vérifier les prédictions avec tests/check_extensions.py et interpréter les résultats du smoothed stacking : 98,77 %, 562/569 et 7 erreurs. Questions 37 à 44. Le rapport source inclut l'extension ; le PDF comprend une synthèse actualisée avant le rapport historique.

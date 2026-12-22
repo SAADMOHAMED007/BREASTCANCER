@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 from sklearn.metrics import roc_curve, precision_recall_curve
-from research import classes, table, design
+from research import ROOT, classes, table, design
 from ui import cards, chart, px, go, TEAL
 
 RATES = ["accuracy", "balanced", "precision", "sensitivity", "specificity", "f1", "auc"]
@@ -35,7 +35,39 @@ def group(m):
     return "Classical ML"
 
 
+def followup_performance():
+    """Show genuine post-study results independently of frozen protocol B."""
+    h = table("followup_highlights")
+    final = h.set_index("stage").loc["Smoothed stack"]
+    st.subheader("Final exploratory improvement")
+    cards(
+        Mean_CV_accuracy=f"{final.accuracy:.2%}",
+        Gain=f"+{final.gain_pp:.2f} pp",
+        Correct=f"{int(final.correct)}/569",
+        Errors=int(final.errors),
+    )
+    st.caption("Same ten outer folds and all 569 records as the original stack. Inner-only fitting; the follow-up is exploratory.")
+    variant = st.selectbox("Follow-up ensemble", ["Smoothed stack (unweighted)", "Smoothed vote"], key="followup_model")
+    row = h.set_index("stage").loc["Smoothed stack" if variant.startswith("Smoothed stack") else "Smoothed vote"]
+    left, right = st.columns(2)
+    with left:
+        fig = px.imshow([[row.tn,row.fp],[row.fn,row.tp]],x=classes,y=classes,text_auto=True,color_continuous_scale=["#eef5f8",TEAL],labels={"x":"Predicted","y":"Actual"},aspect="auto")
+        fig.update_layout(coloraxis_showscale=False)
+        chart(fig, f"{int(row.correct)} correct, {int(row.fn)} missed malignant cases, {int(row.fp)} false positives", 300)
+    with right:
+        folds = pd.read_csv(ROOT/"results/stability/scores.csv").query("model == @variant")
+        chart(px.bar(folds,x="fold",y="accuracy",labels={"fold":"Outer fold","accuracy":"Accuracy"}).update_yaxes(range=[0,1.02],tickformat=".0%"),"Each held-out fold is evaluated once",300)
+    st.dataframe(h[["stage","accuracy","correct","errors","fp","fn","sensitivity","specificity"]].style.format({"accuracy":"{:.2%}","sensitivity":"{:.2%}","specificity":"{:.2%}"}), hide_index=True)
+    all_results = table("followup_comparison")
+    with st.expander("All exploratory follow-up procedures"):
+        st.dataframe(all_results[["experiment","model","accuracy","correct","errors","fp","fn","gain_pp"]],hide_index=True)
+        st.download_button("Download follow-up results CSV",all_results.to_csv(index=False),"followup_comparison.csv","text/csv")
+    st.divider()
+    st.subheader("Original frozen model evaluation")
+
+
 def performance():
+    followup_performance()
     comp = table("comparison")
     outer = comp[comp.protocol == "B folds"].copy()
     outer["Family"] = outer.model.map(group)
@@ -256,10 +288,21 @@ def comparison():
         },
         "Student procedures share outer folds. Adam and SCG reserve stopping data. Tuning uses inner validation and stacking uses inner predictions. Published folds are unknown",
     )
+    h = table("followup_highlights")
+    final = h.set_index("stage").loc["Smoothed stack"]
+    st.subheader("C · Post-study improvement on the same outer folds")
+    compare_data = pd.DataFrame({"Procedure":["Original stack","Expanded stack","Article Table 7","Smoothed stack"],"Accuracy":[h.iloc[0].accuracy,h.iloc[1].accuracy,cv.test/100,final.accuracy]})
+    chart(px.bar(compare_data,x="Accuracy",y="Procedure",orientation="h",text=compare_data.Accuracy.map(lambda x:f"{x:.2%}")).update_xaxes(range=[0,1],tickformat=".0%"),"The article's folds are unknown. The local procedures use identical outer folds.",300)
+    cards(Final_CV=f"{final.accuracy:.2%}", Gain_vs_original=f"+{final.gain_pp:.2f} pp", Correct=f"{int(final.correct)}/569")
+    st.write("The top three candidates in each preprocessing/model family are averaged after normalizing their decision margins. Logistic regression learns to combine the resulting 29 family scores. This reduced errors from ten to seven. The result exceeds the 98.70% benchmark numerically; it is not independent confirmation of superiority.")
+    stats = table("followup_statistics").set_index("comparison").loc["Original stack"]
+    st.subheader("Paired statistical diagnostics")
+    st.write(f"Corrected cases: {int(stats.corrected)}; new errors: {int(stats.regressed)}. Exact McNemar p={stats.mcnemar_p:.3f}; approximate corrected paired t-test p={stats.corrected_t_p:.3f}. The 95% interval ({stats.ci_low_pp:+.3f} to {stats.ci_high_pp:+.3f} percentage points) includes zero.")
+    st.info("Exploratory out-of-fold diagnostics do not establish statistical superiority. Training sets overlap, the winner was selected after multiple experiments, and the article's matched predictions are unavailable.")
     a, t, s, f = [folds.loc[m] for m in ["Adam", "Tuned ANN", "Stack", "ANN reference"]]
     pair = table("paired").set_index("model").loc["Tuned ANN"]
     st.write(
-        f"Adam reached {a.accuracy:.2%} and the optimized ANN reached {t.accuracy:.2%}, a gain of {100*pair.delta:.2f} percentage points. The approximate paired interval ({100*pair.low:.2f} to {100*pair.high:.2f} points) includes zero. Stacking led at {s.accuracy:.2%}, {cv.test-100*s.accuracy:.2f} points below the article. We did not reach either published target."
+        f"Adam reached {a.accuracy:.2%} and the optimized ANN reached {t.accuracy:.2%}, a gain of {100*pair.delta:.2f} percentage points. The approximate paired interval ({100*pair.low:.2f} to {100*pair.high:.2f} points) includes zero. The original stack reached {s.accuracy:.2%}; the subsequent smoothed stack reaches {final.accuracy:.2%}. The separate thirty-run 98.80% mean remains unreproduced."
     )
     st.write(
         f"The fixed regularized ANN took {f.seconds:.2f} s for {int(f.fn+f.fp)} errors. The optimized ANN took {t.seconds:.2f} s including search for {int(t.fn+t.fp)} errors. Unequal fold sizes explain the small difference in means."
@@ -270,7 +313,7 @@ def comparison():
     )
     st.subheader("Our Scientific Contributions")
     st.write(
-        f"Our independent reproduction audited the published design and substituted a verified L9 array. We fitted preprocessing inside training splits, used nested validation for advanced tuning and evaluated {len(d[d.protocol=='B folds'])} procedures. We also analyzed computation time, explained held-out predictions and deployed a separate interactive ANN."
+        f"Our independent reproduction audited the published design and substituted a verified L9 array. We fitted preprocessing inside training splits, used nested validation for advanced tuning and evaluated {len(d[d.protocol=='B folds'])} procedures. We also analyzed computation time, explained held-out predictions, tested smoothed stacking in the follow-up and retained a separate interactive ANN demonstration."
     )
     with st.expander("Inspect the article tables"):
         st.dataframe(table("published_3"), hide_index=True)

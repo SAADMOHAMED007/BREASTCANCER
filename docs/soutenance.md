@@ -1,4 +1,4 @@
-﻿# Soutenance · 36 questions et réponses
+# Soutenance · 44 questions et réponses
 
 ### Données
 
@@ -43,10 +43,21 @@
 ### Évaluation
 
 29. **Pourquoi deux boucles de validation ?** Les cinq plis internes servent au choix. Les dix plis externes servent à mesurer le résultat de ce choix.
-30. **Quel est le meilleur score observé ?** Le stack atteint 98,24 %, avec 353 vrais négatifs, 206 vrais positifs, quatre faux positifs et six faux négatifs.
+30. **Quel est le meilleur score observé ?** Le stack initial atteint 98,24 %. Le smoothed stacking atteint 98,77 %, avec 355 vrais négatifs, 207 vrais positifs, deux faux positifs et cinq faux négatifs (562/569).
 31. **Pourquoi le rappel affiché diffère-t-il de 206/212 ?** La table moyenne les rappels des plis sans les pondérer. Le calcul global pondère par les effectifs malins.
 32. **L’ANN réglé apporte-t-il un gain certain ?** Le gain moyen est de 0,71 point sur Adam. L’intervalle approximatif va de −1,07 à +2,48 points. Il contient zéro.
 33. **Pourquoi éviter un test t ordinaire ?** Les trains se recouvrent. On augmente l’erreur standard avec un terme lié au rapport test sur développement. Cette correction reste approximative.
 34. **Comment interpréter la texture maximale ?** Quand on mélange worst_texture, le score du stack baisse en moyenne de 2,46 points. Il s’agit de la moyenne des trois plus grandes textures. Cette association ne prouve aucune cause.
 35. **Une AUC élevée suffit-elle ?** Non. Elle indique un bon classement sur plusieurs seuils. Au seuil retenu, le stack et le réseau réglé manquent six mêmes cas malins.
-36. **Avez-vous dépassé l’article ?** Aucun objectif moyen n’a été atteint. On a montré qu’un réseau simple et régularisé fait autant d’erreurs que la recherche coûteuse. Une cohorte différente reste nécessaire pour juger le transfert.
+36. **Avez-vous dépassé l’article ?** Oui, numériquement : 98,77 % dépasse les 98,70 % de validation croisée (Table 7). Les 98,80 % de la Table 3 correspondent à trente tests répétés et n'ont pas été reproduits. Une cohorte indépendante reste nécessaire.
+
+### Extension finale : smoothed stacking
+
+37. **Qu'est-ce que le stacking ?** Plusieurs modèles de base donnent des scores. Un méta-modèle apprend à combiner ces scores pour produire la décision finale.
+38. **Qu'avons-nous changé ?** Au lieu de garder un seul réglage par famille, on conserve les trois meilleurs selon les cinq plis internes. On normalise leurs scores de décision, puis on les moyenne. La régression logistique combine les 29 scores de famille.
+39. **Pourquoi moyenner trois modèles ?** Le meilleur réglage sur un petit échantillon de validation peut être dû au hasard. La moyenne réduit la dépendance à un réglage précis et peut compenser des erreurs différentes.
+40. **D'où viennent les 29 familles ?** Sept représentations des variables associées à SVM, régression logistique ou sélection ANOVA + régression logistique (21 familles), et quatre représentations associées à QDA ou ANN (8 familles).
+41. **Pourquoi normaliser les scores de décision ?** Un score de SVM et un score de régression logistique n'ont pas nécessairement la même échelle. Diviser chaque score par l'écart-type de ses prédictions hors pli internes permet de les combiner plus équitablement.
+42. **Comment éviter la fuite de données ?** On conserve les 10 plis externes (seed 0). On choisit les réglages, apprend les transformations, normalise et entraîne le méta-modèle uniquement avec le train externe et les cinq plis internes (seed 42). Les 569 observations sont conservées.
+43. **Quel gain concret ?** 98,2425 % à 98,7688 %, soit +0,5263 point de pourcentage. On passe de 10 à 7 erreurs, soit trois erreurs de moins. Le vote lissé atteint aussi 98,77 %, mais le stack manque un cas malin de moins.
+44. **Le score prouve-t-il une supériorité ?** Non. On dépasse le chiffre publié, mais les partitions de l'article ne sont pas connues. La comparaison appariée avec le stack initial donne p=0,250 (McNemar exact) et p=0,209 (test t corrigé), avec un intervalle de -0,355 à +1,407 point qui contient zéro. Ces diagnostics exploratoires ne prouvent pas une supériorité statistique. La recherche a comparé plusieurs méthodes sur le même WDBC; une validation indépendante serait nécessaire. Il ne s'agit pas d'un dispositif de diagnostic clinique.
